@@ -3,12 +3,14 @@ import { Container, CtaBand, PageHero } from "@/components/ui";
 import { ClientMarquee } from "@/components/sections";
 import WorkGrid from "@/components/WorkGrid";
 import { img } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Work",
+export const metadata: Metadata = pageMeta({
+  path: "/work",
+  title: "Exhibition Stalls, Events & Retail Branding Work",
   description:
-    "Exhibition stalls, product launches, retail displays, corporate gifting and awards delivered by SigniCity for brands across India.",
-};
+    "See the kind of exhibition stalls, product launches, dealer meets, retail displays, corporate gifts and awards SigniCity creates for brands across India.",
+});
 
 export default function WorkPage() {
   return (

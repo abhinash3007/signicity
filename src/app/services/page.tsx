@@ -6,12 +6,14 @@ import Reveal from "@/components/Reveal";
 import { Container, CtaBand, PageHero } from "@/components/ui";
 import { ProcessSection } from "@/components/sections";
 import { img, services } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMeta({
+  path: "/services",
+  title: "Event, Retail Branding & Corporate Gifting Services",
   description:
-    "Events & experiences, retail & trade marketing, creative & production, gifting & recognition, media & outreach and brand support — all from one partner.",
-};
+    "Corporate events, exhibition stalls, retail branding, POSM, corporate gifts, trophies, sign boards and media campaigns, from one partner across India.",
+});
 
 export default function ServicesPage() {
   return (

@@ -4,22 +4,52 @@ import { useState } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
 import { services, site } from "@/lib/site";
 
-// NOTE: There is no backend yet, so the form opens the visitor's email app with
-// the enquiry pre-filled. To receive submissions directly, swap `handleSubmit`
-// for a POST to a form service (Formspree, Web3Forms) or a Next.js route that
-// sends email via Resend.
+// Enquiries are sent through Web3Forms, which emails them to the inbox the access
+// key was created for. Set NEXT_PUBLIC_WEB3FORMS_KEY (see .env.example). Without a
+// key, the form falls back to opening the visitor's email app.
+const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
 const field =
   "w-full rounded-xl border border-ink/15 bg-white px-4 py-3.5 text-ink placeholder:text-ink/35 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15";
 
 export default function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "mailto" | "error">("idle");
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) ?? "").trim();
     const subject = `Project enquiry: ${get("service") || "General"} — ${get("company") || get("name")}`;
+
+    if (accessKey) {
+      setStatus("sending");
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject,
+            from_name: `${site.name} website`,
+            name: get("name"),
+            company: get("company"),
+            email: get("email"),
+            phone: get("phone"),
+            service: get("service"),
+            timeline: get("timeline"),
+            budget: get("budget"),
+            message: get("message"),
+            botcheck: data.has("botcheck"),
+          }),
+        });
+        const result = await res.json();
+        setStatus(res.ok && result.success ? "sent" : "error");
+      } catch {
+        setStatus("error");
+      }
+      return;
+    }
+
     const body = [
       `Name: ${get("name")}`,
       `Company: ${get("company")}`,
@@ -32,10 +62,23 @@ export default function ContactForm() {
       get("message"),
     ].join("\n");
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setStatus("mailto");
   }
 
-  if (sent) {
+  if (status === "sent") {
+    return (
+      <div role="status" className="flex flex-col items-start rounded-3xl bg-white p-10 ring-1 ring-ink/10">
+        <CheckCircle2 size={44} className="text-brand" />
+        <h3 className="mt-6 text-3xl font-bold">Thanks — enquiry sent!</h3>
+        <p className="mt-3 text-muted">We&apos;ve received your details and will get back to you shortly.</p>
+        <button onClick={() => setStatus("idle")} className="mt-8 font-semibold text-brand">
+          Send another enquiry
+        </button>
+      </div>
+    );
+  }
+
+  if (status === "mailto") {
     return (
       <div className="flex flex-col items-start rounded-3xl bg-white p-10 ring-1 ring-ink/10">
         <CheckCircle2 size={44} className="text-brand" />
@@ -48,7 +91,7 @@ export default function ContactForm() {
           </a>
           .
         </p>
-        <button onClick={() => setSent(false)} className="mt-8 font-semibold text-brand">
+        <button onClick={() => setStatus("idle")} className="mt-8 font-semibold text-brand">
           Send another enquiry
         </button>
       </div>
@@ -116,11 +159,23 @@ export default function ContactForm() {
           />
         </label>
       </div>
+      {/* Hidden from people; bots that tick it are rejected as spam. */}
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      {status === "error" && (
+        <p role="alert" className="mt-6 rounded-xl bg-brand-100 px-4 py-3 text-ink">
+          Sorry, your enquiry couldn&apos;t be sent. Please try again, or write to us at{" "}
+          <a className="font-semibold underline" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          .
+        </p>
+      )}
       <button
         type="submit"
-        className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-8 py-4 font-semibold text-white transition hover:bg-brand-600 sm:w-auto"
+        disabled={status === "sending"}
+        className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-8 py-4 font-semibold text-white transition hover:bg-brand-600 disabled:opacity-60 sm:w-auto"
       >
-        Send enquiry
+        {status === "sending" ? "Sending…" : "Send enquiry"}
         <Send size={18} className="transition-transform group-hover:translate-x-1" />
       </button>
     </form>

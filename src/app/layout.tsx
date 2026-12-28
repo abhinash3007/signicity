@@ -3,7 +3,8 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { site } from "@/lib/site";
+import { cities, site } from "@/lib/site";
+import { jsonLd } from "@/lib/seo";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -28,20 +29,16 @@ export const metadata: Metadata = {
     "corporate gifting",
     "awards and trophies",
     "trade marketing India",
-    "event management Asansol",
-    "branding agency Asansol",
-    "event management Durgapur",
-    "exhibition stall West Bengal",
-    "corporate gifting Asansol",
+    "event management company in India",
+    "corporate event management Delhi",
+    "corporate event management Bangalore",
+    "corporate event management Mumbai",
+    "exhibition stall fabrication Delhi",
+    "BTL marketing agency India",
+    "retail branding agency India",
   ],
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    title: `${site.name} — Brand Experiences. Built to be Seen.`,
-    description: site.description,
-    url: site.url,
-  },
-  twitter: { card: "summary_large_image" },
+  // Set GOOGLE_SITE_VERIFICATION to verify the site in Google Search Console.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
 
 export const viewport: Viewport = {
@@ -49,16 +46,22 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const socials = Object.values(site.social).filter(Boolean);
+
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en-IN" className={jakarta.variable}>
       <body className="font-sans">
+        <noscript>
+          <style>{".reveal{opacity:1;transform:none}"}</style>
+        </noscript>
         <script
           type="application/ld+json"
           // Local business details for Google search results.
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+          dangerouslySetInnerHTML={jsonLd({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
+              "@id": `${site.url}/#business`,
+              image: `${site.url}/opengraph-image`,
               name: site.name,
               description: site.description,
               url: site.url,
@@ -72,10 +75,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 postalCode: site.address.postalCode,
                 addressCountry: site.address.country,
               },
-              areaServed: "IN",
+              areaServed: [{ "@type": "Country", name: "India" }, ...cities.map((name) => ({ "@type": "Place", name }))],
               taxID: site.gstin,
-            }),
-          }}
+              ...(socials.length ? { sameAs: socials } : {}),
+            })}
         />
         <Header />
         <main>{children}</main>

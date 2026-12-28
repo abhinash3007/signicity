@@ -39,6 +39,22 @@ export const site = {
   },
 };
 
+// Major cities named on the site and in Google's business data. Only list places you can deliver in.
+export const cities = [
+  "Delhi NCR",
+  "Mumbai",
+  "Bangalore",
+  "Hyderabad",
+  "Chennai",
+  "Kolkata",
+  "Pune",
+  "Ahmedabad",
+  "Jaipur",
+  "Lucknow",
+  "Chandigarh",
+  "Guwahati",
+];
+
 export const nav = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
@@ -51,6 +67,9 @@ export type Service = {
   slug: string;
   number: string;
   title: string;
+  /** Page title and description shown in Google. The title also appears above the page heading. */
+  seoTitle: string;
+  seoDescription: string;
   short: string;
   headline: string;
   intro: string;
@@ -63,12 +82,15 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "events-and-experiences",
+    seoTitle: "Corporate Event Management & Exhibition Stalls",
+    seoDescription:
+      "Corporate event management, product launches, dealer meets and exhibition stall fabrication in Delhi, Mumbai, Bangalore, Kolkata and across India.",
     number: "01",
     title: "Events & Experiences",
     short: "Stalls, launches, dealer meets, zonal meets, conferences and end-to-end event management.",
     headline: "Make every interaction count.",
     intro:
-      "From a product launch to a 500-seat dealer conference, we take care of the planning, production and on-ground management, so your team can focus on the people in the room.",
+      "We provide corporate event management in Delhi, Mumbai, Bangalore, Kolkata and across India. From a product launch to a 500-seat dealer conference, we take care of the planning, production and on-ground management, so your team can focus on the people in the room.",
     image: img("1540575467063-178a50c2df87"),
     gallery: [
       img("1505373877841-8d25f7d46678", 1200),
@@ -79,7 +101,7 @@ export const services: Service[] = [
       "Product launches & showcases",
       "Dealer, distributor & zonal meets",
       "Conferences & seminars",
-      "Exhibition stalls & trade-show presence",
+      "Exhibition stall design & fabrication",
       "Stage, sound, light & AV production",
       "Venue sourcing, hospitality & logistics",
       "Anchors, promoters & on-ground staff",
@@ -93,12 +115,15 @@ export const services: Service[] = [
   },
   {
     slug: "retail-and-trade-marketing",
+    seoTitle: "Retail Branding, POSM & Product Display Stands",
+    seoDescription:
+      "Retail branding, POSM, product display stands, glow sign boards and in-store sampling for salons, shops and modern trade, installed across India.",
     number: "02",
     title: "Retail & Trade Marketing",
     short: "In-store branding, product displays, POSM, sampling and visibility units.",
     headline: "Bring the brand closer to the buyer.",
     intro:
-      "Most buying decisions are made at the shelf. We design, produce and install visibility solutions that help your products get noticed in salons, stores and modern-trade outlets.",
+      "Retail branding works hardest at the shelf. We design, produce and install POSM, product display stands and in-store branding that help your products get noticed in salons, stores and modern-trade outlets.",
     image: img("1441986300917-64674bd600d8"),
     gallery: [
       img("1604719312566-8912e9227c6a", 1200),
@@ -107,9 +132,9 @@ export const services: Service[] = [
     ],
     deliverables: [
       "Shop-in-shop & salon branding",
-      "Shade-card walls & product display units",
+      "Shade-card walls & product display stands",
       "Shelf strips, wobblers, danglers & POSM",
-      "Glow-sign boards & backlit units",
+      "Glow sign boards & backlit units",
       "In-store sampling & promoter programs",
       "Window displays & seasonal branding",
       "Retail audits & installation tracking",
@@ -123,6 +148,9 @@ export const services: Service[] = [
   },
   {
     slug: "creative-and-production",
+    seoTitle: "Graphic Design, Video Production & Printing",
+    seoDescription:
+      "Graphic design, 3D stall renders, product photography, corporate films, brochures and large-format printing, handled from concept to delivery.",
     number: "03",
     title: "Creative & Production",
     short: "Concepts, design, video production, photography, editing and print.",
@@ -153,12 +181,15 @@ export const services: Service[] = [
   },
   {
     slug: "gifting-and-recognition",
+    seoTitle: "Corporate Gifts, Diwali Hampers & Custom Trophies",
+    seoDescription:
+      "Customised corporate gifts, Diwali hampers, employee joining kits, custom trophies and award certificates, packed and dispatched across India.",
     number: "04",
     title: "Gifting & Recognition",
     short: "Corporate gifts, festive hampers, awards, trophies, certificates and employee recognition.",
     headline: "Thoughtful details. Stronger connections.",
     intro:
-      "Gifts and awards say a lot about a brand. We curate, customise and deliver festive hampers, employee gifts, trophies and certificates that people are proud to keep.",
+      "Gifts and awards say a lot about a brand. We curate, customise and deliver corporate gifts, Diwali hampers, custom trophies and certificates that people are proud to keep.",
     image: img("1549465220-1a8b9238cd48"),
     gallery: [
       img("1607344645866-009c320b63e0", 1200),
@@ -183,6 +214,9 @@ export const services: Service[] = [
   },
   {
     slug: "media-and-outreach",
+    seoTitle: "Influencer Marketing, PR & Outdoor Advertising",
+    seoDescription:
+      "Influencer marketing, PR, radio, hoardings, print ads and digital campaigns, planned together for brands that sell city by city across India.",
     number: "05",
     title: "Media & Outreach",
     short: "Influencer activities, PR, radio, hoardings, print ads and digital campaigns.",
@@ -213,6 +247,9 @@ export const services: Service[] = [
   },
   {
     slug: "brand-support",
+    seoTitle: "Sign Boards, Celebrity Management & Merchandise",
+    seoDescription:
+      "ACP, acrylic and LED sign boards, celebrity appearances, branded merchandise and go-to-market support for growing businesses across India.",
     number: "06",
     title: "Brand Support",
     short: "Celebrity management, signage, merchandise and startup consulting.",
@@ -228,7 +265,7 @@ export const services: Service[] = [
     deliverables: [
       "Celebrity & influencer appearances",
       "Indoor & outdoor signage",
-      "ACP, acrylic & LED letter boards",
+      "ACP, acrylic & LED sign boards",
       "Branded merchandise & uniforms",
       "Brand identity support",
       "Startup go-to-market consulting",
@@ -396,7 +433,7 @@ export const industries = [
 export const faqs = [
   {
     q: "Where are you based? Do you work outside your city?",
-    a: "We're based in Asansol, West Bengal, and work across Asansol, Durgapur, Kolkata and the rest of India. Outside West Bengal we execute through a network of trusted fabrication, print and on-ground partners, managed centrally by our team.",
+    a: "Yes, we work across India, including Delhi NCR, Mumbai, Bangalore, Hyderabad, Chennai and Kolkata. Our office is in Asansol, West Bengal. Outside West Bengal we execute through a network of trusted fabrication, print and on-ground partners, managed centrally by our team.",
   },
   {
     q: "What is the typical lead time for a project?",

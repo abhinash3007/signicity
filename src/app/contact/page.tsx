@@ -4,11 +4,14 @@ import Reveal from "@/components/Reveal";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui";
 import ContactForm from "@/components/ContactForm";
 import { faqs, site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Tell us about your event, launch, retail or gifting requirement. SigniCity will get back with ideas and a clear estimate.",
-};
+export const metadata: Metadata = pageMeta({
+  path: "/contact",
+  title: "Contact Our Pan-India Event & Branding Team",
+  description:
+    "Planning an event, exhibition stall, retail branding or corporate gifting project? Contact SigniCity for ideas and an estimate, anywhere in India.",
+});
 
 const mapQuery = encodeURIComponent(
   "Gurupada Sarani, Gurunanak Pally, Asansol, West Bengal 713301"
@@ -97,8 +100,8 @@ export default function ContactPage() {
               <SectionHeading
                 dark
                 eyebrow="Our office"
-                title="Based in Asansol. Delivering across India."
-                text="Our team works out of Asansol, West Bengal — serving brands in Asansol, Durgapur, Kolkata and beyond, with partners across the country."
+                title="One office. Delivering across India."
+                text="Our team works out of Asansol, West Bengal — with execution partners who help us deliver in Delhi, Mumbai, Bangalore, Kolkata and across the country."
               />
               <Reveal className="mt-8">
                 <address className="not-italic text-white/75">

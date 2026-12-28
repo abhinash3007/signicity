@@ -33,7 +33,18 @@ Almost all text lives in **`src/lib/site.ts`**: contact details, services, proje
 
 ## Contact form
 
-There is no backend yet: the form opens the visitor's email app with the enquiry pre-filled to `business@signicity.com`. To receive submissions directly, connect it to Formspree/Web3Forms or add an API route using Resend.
+Enquiries are emailed through [Web3Forms](https://web3forms.com), to the inbox its access key was created for.
+
+1. Create an access key at web3forms.com using the email address that should receive enquiries.
+2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WEB3FORMS_KEY`.
+3. Add the same variable in Vercel under **Project → Settings → Environment Variables**, then redeploy.
+
+Without a key, the form falls back to opening the visitor's email app.
+
+## SEO
+
+- Service page titles and descriptions: `seoTitle` / `seoDescription` in `src/lib/site.ts`. Other pages: `pageMeta(...)` at the top of each page file.
+- After launch, add the site to [Google Search Console](https://search.google.com/search-console), set `GOOGLE_SITE_VERIFICATION` if you use the HTML tag method, and submit `https://signicity.com/sitemap.xml`.
 
 ## Deploy to Vercel
 

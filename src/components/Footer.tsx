@@ -13,8 +13,8 @@ export default function Footer() {
           <div className="md:col-span-4">
             <Logo />
             <p className="mt-5 max-w-xs text-white/60">
-              Brand experiences, built to be seen. Events, retail, displays, gifting and activations — based in{" "}
-              {site.city}, delivered pan-India.
+              Brand experiences, built to be seen. Events, retail, displays, gifting and activations, delivered across
+              India.
             </p>
             <a
               href={`mailto:${site.email}`}

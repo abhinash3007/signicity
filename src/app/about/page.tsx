@@ -4,12 +4,14 @@ import Reveal from "@/components/Reveal";
 import { Container, CtaBand, PageHero, SectionHeading } from "@/components/ui";
 import { ClientMarquee, ProcessSection } from "@/components/sections";
 import { img, industries } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMeta({
+  path: "/about",
+  title: "About Our Pan-India Event & Branding Agency",
   description:
-    "SigniCity is a marketing and brand execution partner that plans, creates and manages brand experiences across events, retail and on-ground touchpoints.",
-};
+    "SigniCity is an event management and brand execution agency delivering corporate events, exhibition stalls, retail branding and corporate gifting across India.",
+});
 
 const values = [
   { title: "Ownership", text: "We treat every brief like it's our own brand on the line — and stay until the work is complete." },

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, MapPin } from "lucide-react";
 import Reveal from "./Reveal";
 import { Container, SectionHeading } from "./ui";
-import { clients, process, reasons, services, type Service } from "@/lib/site";
+import { cities, clients, process, reasons, services, type Service } from "@/lib/site";
 
 export function ClientMarquee({ dark = false }: { dark?: boolean }) {
   const row = [...clients, ...clients];
@@ -128,6 +128,29 @@ export function WhyUs() {
             ))}
           </div>
         </div>
+      </Container>
+    </section>
+  );
+}
+
+export function CitiesSection({ service }: { service?: string }) {
+  return (
+    <section className="border-t border-ink/10 bg-paper py-24 sm:py-32">
+      <Container>
+        <SectionHeading
+          eyebrow="Where we work"
+          title={service ? `${service} across India.` : "Wherever your brand needs to be."}
+          text="We deliver in metros and smaller cities through a network of fabrication, print and on-ground partners, managed centrally by our team."
+        />
+        <ul className="mt-12 flex flex-wrap gap-3">
+          {cities.map((city) => (
+            <li key={city} className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-5 py-3 font-semibold">
+              <MapPin size={16} className="text-brand" />
+              {city}
+            </li>
+          ))}
+          <li className="inline-flex items-center rounded-full bg-ink px-5 py-3 font-semibold text-white">+ the rest of India</li>
+        </ul>
       </Container>
     </section>
   );

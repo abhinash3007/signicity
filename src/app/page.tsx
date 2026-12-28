@@ -1,10 +1,19 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { Button, Container, CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
-import { ClientMarquee, ProcessSection, ServicesGrid, WhyUs } from "@/components/sections";
+import { CitiesSection, ClientMarquee, ProcessSection, ServicesGrid, WhyUs } from "@/components/sections";
 import { highlights, img, projects } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata: Metadata = pageMeta({
+  path: "/",
+  title: "Event Management & Branding Agency in India",
+  description:
+    "Event management, exhibition stalls, retail branding and corporate gifting across India, including Delhi, Mumbai, Bangalore, Hyderabad, Chennai and Kolkata.",
+});
 
 const featured = [projects[0], projects[3], projects[5], projects[9]];
 
@@ -26,7 +35,7 @@ export default function Home() {
 
         <Container className="w-full">
           <Reveal>
-            <Eyebrow>Events · Retail · Displays · Gifting · Activations</Eyebrow>
+            <Eyebrow>Event management · Exhibition stalls · Retail branding · Corporate gifting</Eyebrow>
             <h1 className="mt-7 max-w-5xl text-[clamp(2.75rem,8vw,7rem)] font-extrabold leading-[0.95] tracking-tight">
               Brand experiences.
               <br />
@@ -34,8 +43,8 @@ export default function Home() {
             </h1>
             <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
               <p className="max-w-xl text-lg text-white/70 sm:text-xl">
-                SigniCity plans, creates and manages brand experiences across events, retail spaces and on-ground
-                touchpoints — from a single display unit to a multi-city campaign.
+                SigniCity is an event management and brand activation agency working across India. We plan, create and
+                manage events, retail branding and on-ground campaigns — from a single display unit to a multi-city campaign.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button href="/contact">Start a project</Button>
@@ -156,6 +165,7 @@ export default function Home() {
 
       <ProcessSection />
       <WhyUs />
+      <CitiesSection />
       <CtaBand />
     </>
   );

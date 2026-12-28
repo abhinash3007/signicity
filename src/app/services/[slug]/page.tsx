@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { Button, Container, CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
-import { ServiceCard } from "@/components/sections";
-import { services } from "@/lib/site";
+import { CitiesSection, ServiceCard } from "@/components/sections";
+import { services, site } from "@/lib/site";
+import { jsonLd, pageMeta } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
   if (!service) return {};
-  return { title: service.title, description: service.intro };
+  return pageMeta({ path: `/services/${slug}`, title: service.seoTitle, description: service.seoDescription });
 }
 
 export default async function ServicePage({ params }: Params) {
@@ -30,6 +31,31 @@ export default async function ServicePage({ params }: Params) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              name: service.title,
+              serviceType: service.seoTitle,
+              description: service.seoDescription,
+              url: `${site.url}/services/${slug}`,
+              areaServed: { "@type": "Country", name: "India" },
+              provider: { "@id": `${site.url}/#business` },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+                { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
+                { "@type": "ListItem", position: 3, name: service.title },
+              ],
+            },
+          ],
+        })}
+      />
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-ink pb-16 pt-36 text-white sm:pt-44">
         <Container>
@@ -38,7 +64,7 @@ export default async function ServicePage({ params }: Params) {
           </Link>
           <div className="mt-8 grid items-end gap-10 lg:grid-cols-[1.3fr_1fr]">
             <Reveal>
-              <Eyebrow>Service {service.number}</Eyebrow>
+              <Eyebrow>{service.seoTitle}</Eyebrow>
               <h1 className="mt-6 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
                 {service.title}
               </h1>
@@ -118,6 +144,8 @@ export default async function ServicePage({ params }: Params) {
           </div>
         </Container>
       </section>
+
+      <CitiesSection service={service.title} />
 
       {/* Other services */}
       <section className="bg-paper py-24 sm:py-32">
